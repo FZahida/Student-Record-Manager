@@ -40,14 +40,31 @@ public class Main {
             System.out.println(name + " not found.");
         }
     }
+
+    static void updateStudent(String oldName, String newName) {
+        int index = -1;
+        for (int i = 0; i < students.size(); i++) {
+            if (students.get(i).equalsIgnoreCase(oldName)) {
+                index = i;
+                break;
+            }
+        }
+        if (index != -1) {
+            students.set(index, newName);
+            System.out.println(oldName + " updated to " + newName);
+        } else {
+            System.out.println(oldName + " not found.");
+        }
+    }
  
     public static void main(String[] args) {
         System.out.println("Student Record Manager");
         addStudent("Alice");
         addStudent("Bob");
         viewStudents();
-        searchStudent("alice");  
-        searchStudent("Charlie");
+        updateStudent("Bob", "bobby");  
+        viewStudents();
+        searchStudent("bobby");  
         countStudents();
         deleteStudent("Alice");
         viewStudents();
