@@ -24,12 +24,30 @@ public class Main {
     static void countStudents() {
         System.out.println("Total students: " + students.size());
     }
+
+    static void searchStudent(String name) {
+        boolean found = false;
+        for (String s : students) {
+            if (s.equalsIgnoreCase(name)) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            System.out.println(name + " found in the list.");
+        } else {
+            System.out.println(name + " not found.");
+        }
+    }
  
     public static void main(String[] args) {
         System.out.println("Student Record Manager");
         addStudent("Alice");
         addStudent("Bob");
         viewStudents();
+        searchStudent("alice");  
+        searchStudent("Charlie");
         countStudents();
         deleteStudent("Alice");
         viewStudents();
