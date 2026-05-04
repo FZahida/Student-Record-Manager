@@ -20,14 +20,21 @@ public class Main {
         students.remove(name);
         System.out.println(name + " removed.");
     }
+
+    static void countStudents() {
+        System.out.println("Total students: " + students.size());
+    }
  
     public static void main(String[] args) {
         System.out.println("Student Record Manager");
         addStudent("Alice");
         addStudent("Bob");
         viewStudents();
+        countStudents();
         deleteStudent("Alice");
         viewStudents();
+        countStudents();
+        
         
     }
 }
