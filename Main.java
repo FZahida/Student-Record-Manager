@@ -8,10 +8,18 @@ public class Main {
         students.add(name);
         System.out.println(name + " added.");
     }
-
+    static void viewStudents() {
+        System.out.println("Student List:");
+        for (String s : students) {
+            System.out.println(s);
+        }
+    }
+git 
     public static void main(String[] args) {
         System.out.println("Student Record Manager");
         addStudent("Alice");
         addStudent("Bob");
+        viewStudents();
+        
     }
 }
